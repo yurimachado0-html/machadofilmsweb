@@ -9,22 +9,23 @@ import { reels } from '../data/site';
     </div>
     <div class="grid">
       {reels.map((r) => (
-        <div class={`phone rv tone-${r.tone}`}>
-          {r.vimeoId ? (
-            <iframe
-              src={`https://player.vimeo.com/video/${r.vimeoId}?title=0&byline=0&portrait=0`}
-              title={r.label}
-              allow="autoplay; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
-          ) : (
-            <div class="empty">
-              <div class="ring"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#ededed"/></svg></div>
-              {r.label}
-            </div>
-          )}
-          <span class="tag mono">{r.tag}</span>
-        </div>
+        <button
+          type="button"
+          class={`phone rv tone-${r.tone}`}
+          data-video={r.vimeoId}
+          data-title={r.label}
+          aria-label={`Assistir: ${r.label}`}
+        >
+          {r.thumb && <img src={r.thumb} alt="" loading="lazy" decoding="async" width="640" height="1138" />}
+          <span class="shade"></span>
+          <span class="ring" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+          </span>
+          <span class="foot">
+            <span class="tag mono">{r.tag}</span>
+            <span class="name">{r.label}</span>
+          </span>
+        </button>
       ))}
     </div>
   </div>
@@ -36,15 +37,23 @@ import { reels } from '../data/site';
   .head .lead { margin: 16px auto 0; max-width: 520px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
   .phone {
-    position: relative; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden;
+    position: relative; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; padding: 0; cursor: pointer;
     border: 1px solid var(--line-2); box-shadow: 0 30px 70px rgba(0,0,0,.7);
-    transition: transform .4s, border-color .4s;
+    transition: transform .4s, border-color .4s; color: #fff; font: inherit; text-align: left;
   }
-  .phone:hover { transform: translateY(-6px); border-color: rgba(162,202,68,.6); }
-  .phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(255,255,255,.55); font-size: 13px; }
-  .ring { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
-  .tag { position: absolute; left: 18px; bottom: 18px; font-size: 12px; color: var(--lime); pointer-events: none; }
+  .phone:hover, .phone:focus-visible { transform: translateY(-6px); border-color: rgba(162,202,68,.6); }
+  .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.8)); }
+  .ring {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s, color .3s, transform .3s;
+  }
+  .phone:hover .ring { background: var(--lime); color: #0a0a0a; transform: translate(-50%, -50%) scale(1.08); }
+  .foot { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .tag { font-size: 12px; color: var(--lime); }
+  .name { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 
   @media (max-width: 760px) {
     .reels { padding: 88px 0 96px; }

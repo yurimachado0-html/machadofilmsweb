@@ -1,39 +1,43 @@
 ---
-import { worksTop, worksBottom } from '../data/site';
-// Duplicamos a lista para o loop ficar contínuo (anima até -50%)
-const top = [...worksTop, ...worksTop];
-const bottom = [...worksBottom, ...worksBottom];
+import { works } from '../data/site';
+// Repetimos a lista para a faixa preencher telas largas e o loop ficar contínuo (anima até -50%)
+const fill = (list: typeof works) => [...list, ...list, ...list, ...list];
+const top = fill(works);
+const bottom = fill([...works.slice(3), ...works.slice(0, 3)]);
+const n = works.length;
 ---
 <section id="trabalhos" class="sec carousel">
   <div class="wrap head rv">
     <h2 class="h-lg">Trabalhos que<br />fazem parar o scroll.</h2>
-    <a href="#reels">Ver todos os projetos →</a>
+    <a href="#reels">Ver os destaques →</a>
   </div>
 
-  <div class="rows" aria-label="Trabalhos em destaque">
-    <div class="row">
-      <div class="track ltr">
-        {top.map((t, i) => (
-          <article class={`tile big tone-${t.tone}`} aria-hidden={i >= worksTop.length ? 'true' : undefined}>
-            <span class="tag mono">{t.tag}</span>
-            <div class="foot">
-              <h3>{t.title}</h3>
-              <span class="dur mono">{t.dur}</span>
-            </div>
-          </article>
-        ))}
+  <div class="rows" aria-label="Trabalhos da Machado Films">
+    {[top, bottom].map((row, r) => (
+      <div class="row">
+        <div class={`track ${r === 0 ? 'ltr' : 'rtl'}`}>
+          {row.map((t, i) => (
+            <button
+              type="button"
+              class={`tile ${r === 0 ? 'big' : 'small'}`}
+              data-video={t.id}
+              data-title={t.title}
+              aria-label={`Assistir: ${t.title}`}
+              tabindex={i >= n ? -1 : undefined}
+              aria-hidden={i >= n ? 'true' : undefined}
+            >
+              {t.thumb && <img src={t.thumb} alt="" loading="lazy" decoding="async" width="640" height="1138" />}
+              <span class="shade"></span>
+              <span class="tag mono">{t.tag}</span>
+              <span class="play" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+              </span>
+              <span class="name">{t.title}</span>
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="track rtl">
-        {bottom.map((t, i) => (
-          <article class={`tile small tone-${t.tone}`} aria-hidden={i >= worksBottom.length ? 'true' : undefined}>
-            <span class="tag mono">{t.tag}</span>
-            <div class="foot"><h3>{t.title}</h3></div>
-          </article>
-        ))}
-      </div>
-    </div>
+    ))}
   </div>
 </section>
 
@@ -44,36 +48,42 @@ const bottom = [...worksBottom, ...worksBottom];
   .rows { display: flex; flex-direction: column; gap: 20px; }
   .row {
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
   .track { display: flex; gap: 20px; width: max-content; }
-  .ltr { animation: mq 60s linear infinite; }
-  .rtl { animation: mqr 70s linear infinite; }
-  .rows:hover .track { animation-play-state: paused; }
+  .ltr { animation: mq 70s linear infinite; }
+  .rtl { animation: mqr 80s linear infinite; }
+  .rows:hover .track, .rows:focus-within .track { animation-play-state: paused; }
 
   .tile {
-    position: relative; flex: none; overflow: hidden;
-    border-radius: 20px; border: 1px solid rgba(255,255,255,.1);
-    transition: transform .4s, border-color .4s;
+    position: relative; flex: none; overflow: hidden; padding: 0; cursor: pointer;
+    border-radius: 22px; border: 1px solid rgba(255,255,255,.1);
+    background: radial-gradient(120% 100% at 30% 10%, #2a3814 0%, #10140a 55%, #070707 100%);
+    transition: transform .4s, border-color .4s; color: #fff; text-align: left; font: inherit;
   }
-  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75)); }
-  .tile:hover { transform: scale(1.025); border-color: rgba(162,202,68,.6); }
-  .big { width: 520px; height: 320px; }
-  .small { width: 420px; height: 260px; }
-  .tag { position: absolute; left: 22px; top: 18px; z-index: 1; font-size: 12px; color: rgba(255,255,255,.7); }
-  .foot { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
-  h3 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; color: #fff; }
-  .small h3 { font-size: 22px; }
-  .dur { font-size: 12px; color: var(--lime); }
+  .tile:hover, .tile:focus-visible { transform: scale(1.03); border-color: rgba(162,202,68,.7); }
+  .big { width: 280px; aspect-ratio: 9 / 16; }
+  .small { width: 220px; aspect-ratio: 9 / 16; }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .tile:hover img { transform: scale(1.06); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 30%, transparent 55%, rgba(0,0,0,.8)); }
+  .tag { position: absolute; left: 16px; top: 14px; font-size: 11px; color: rgba(255,255,255,.8); }
+  .name { position: absolute; left: 16px; right: 16px; bottom: 16px; font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+  .small .name { font-size: 16px; }
+  .play {
+    position: absolute; right: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(162,202,68,.95); color: #0a0a0a; transition: transform .3s;
+  }
+  .tile:hover .play { transform: scale(1.12); }
 
   @media (max-width: 760px) {
     .carousel { padding: 40px 0 80px; }
-    .big { width: 300px; height: 190px; }
-    .small { width: 240px; height: 150px; }
-    h3 { font-size: 20px; }
-    .small h3 { font-size: 17px; }
-    .rows { gap: 12px; }
-    .track { gap: 12px; }
+    .big { width: 200px; }
+    .small { width: 160px; }
+    .rows, .track { gap: 12px; }
+    .name { font-size: 16px; }
+    .small .name { font-size: 14px; }
   }
 </style>

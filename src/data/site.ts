@@ -57,21 +57,16 @@ export const faq = [
 // (ex.: 'https://vimeo.com/123456789' → '123456789').
 export const SHOWREEL_VIMEO_ID = '';
 
-// Faixa de cima do carrossel (cards grandes)
-export const worksTop = [
-  { title: 'Institucional', tag: 'EMPRESA · 2026', dur: '02:14', tone: 'lime' },
-  { title: 'Aftermovie', tag: 'EVENTO · 2026', dur: '01:32', tone: 'amber' },
-  { title: 'Lançamento de marca', tag: 'MARCA · 2026', dur: '00:45', tone: 'blue' },
-  { title: 'Bastidores', tag: 'MAKING OF · 2025', dur: '01:05', tone: 'violet' },
-];
-
-// Faixa de baixo do carrossel (cards menores)
-export const worksBottom = [
-  { title: 'Reels', tag: 'INSTAGRAM', tone: 'lime' },
-  { title: 'Depoimentos', tag: 'CLIENTE', tone: 'amber' },
-  { title: 'Produto', tag: 'E-COMMERCE', tone: 'blue' },
-  { title: 'Eventos', tag: 'COBERTURA', tone: 'violet' },
-  { title: 'Criadores', tag: 'CONTEÚDO', tone: 'olive' },
+// Vídeos do carrossel (todos verticais, do Vimeo). Para trocar: id = número do link vimeo.com/<id>
+// thumb = capa do Vimeo (pode deixar vazio que o site mostra um fundo escuro).
+const vthumb = (code: string) => `https://i.vimeocdn.com/video/${code}-d_640`;
+export const works = [
+  { title: 'PPI', tag: 'REEL', id: '1238519651', thumb: vthumb('2215697291-606c0f669e4526c1affd886fe85d9a24c07f86e9c074b3d6c97aa302a08d5509') },
+  { title: 'Dr Trainning', tag: 'REEL', id: '1238519648', thumb: vthumb('2215697180-7c4f4291644b06fc042c552e359cc2272ad716d4b9748b9e8e971a6c14950f8b') },
+  { title: 'L&V', tag: 'STORIES', id: '1234224765', thumb: vthumb('2210128887-5d45820dc5c9055fb3664ad6eff10951459d5d0eaf3d15a2030620056ec95097') },
+  { title: 'Wow Criativa', tag: 'REEL', id: '1194553512', thumb: vthumb('2160233888-9d76dd4eade74715881b998049c22bc1665a7332c10dd32d30895224057486e2') },
+  { title: 'Machado Films', tag: 'REEL', id: '1221659169', thumb: vthumb('2194420651-be60ea4cdd189d7a26e3560d4dd48831b2a807a107a06c1d3d630bf5fabd5e71') },
+  { title: 'Pede Pro Isaac', tag: 'REEL', id: '1194553688', thumb: vthumb('2160233880-ed93693eedb1d1947e71eb98b62fa4e6c03d7a051551cab8858688d5a501fd7e') },
 ];
 
 export const services = [
@@ -102,12 +97,15 @@ export const steps = [
   { name: 'Entrega', code: 'MF-104', title: 'Pronto para publicar', text: 'Arquivos finais em todos os formatos que você precisa.', pill: 'Entregue', color: '#A2CA44' },
 ];
 
-// Reels: cole o ID do Vimeo em cada um quando tiver
+// Reels em destaque (seção "Feitos para o feed")
 export const reels = [
-  { vimeoId: '', label: 'Reel 1', tag: 'REEL 01', tone: 'lime' },
-  { vimeoId: '', label: 'Reel 2', tag: 'REEL 02', tone: 'amber' },
-  { vimeoId: '', label: 'Reel 3', tag: 'REEL 03', tone: 'blue' },
+  { vimeoId: '1238514892', label: 'Isaac', tag: 'REEL 01', tone: 'lime', thumb: vthumb('2215690687-573cbcddd3dea9234bc9248e1cbbd31905192061b3e6a1b9a5d1f29c50f90391') },
+  { vimeoId: '1234221640', label: 'Isaac', tag: 'REEL 02', tone: 'amber', thumb: vthumb('2210124809-022df67aaefc634795ab54fd6ed966c22ff0c79b8fd16206da6e24cf142f94ac') },
+  { vimeoId: '1238519652', label: 'Marbo Engenharia', tag: 'REEL 03', tone: 'blue', thumb: vthumb('2215697198-c4067cbd85e76fc209503a0638b24d8e27fc11888b4414d95cacbef1b7be38fc') },
 ];
+
+export const vimeoPlayer = (id: string, autoplay = true) =>
+  `https://player.vimeo.com/video/${id}?${autoplay ? 'autoplay=1&' : ''}title=0&byline=0&portrait=0&dnt=1`;
 
 // Logos de clientes: coloque os arquivos em /public/clientes/ e liste aqui
 // ex.: { name: 'Empresa X', src: '/clientes/empresa-x.png' }
