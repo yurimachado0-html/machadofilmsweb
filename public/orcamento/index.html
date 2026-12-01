@@ -680,7 +680,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 //# sourceMappingURL=jspdf.umd.min.js.map
 </script>
 <script>
-{
+(function(){
+"use strict";
 const $=id=>document.getElementById(id);
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pt=v=>(+v||0).toLocaleString('pt-BR');
@@ -1038,7 +1039,7 @@ $('bloq').addEventListener('click',()=>{try{sessionStorage.removeItem('mf-ok')}c
   let ok=false; try{ok=sessionStorage.getItem('mf-ok')==='1'}catch(e){}
   if(!temSenha) lockUI('criar'); else if(ok) unlock(); else lockUI('entrar');
 })();
-}
+})();
 </script>
 </body>
 </html>
