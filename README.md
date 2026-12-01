@@ -28,3 +28,16 @@ npm run build    # gera o site final em dist/
 - Pasta de saída: `dist`
 
 Cada envio para a branch `main` atualiza o site automaticamente.
+
+## Calculadora de orçamentos (/orcamento)
+
+A página `/orcamento` é a calculadora interna de orçamentos (`public/orcamento/index.html`).
+Ela tem duas camadas de senha:
+
+1. **Senha do site** (protege a página): definida na variável `ORCAMENTO_SENHA`
+   no Cloudflare Pages → Settings → Variables and Secrets. Verificada em
+   `functions/orcamento/_middleware.js`. Sem essa variável, a página fica bloqueada.
+2. **Senha do app** (protege os orçamentos salvos naquele navegador): criada no
+   primeiro acesso, dentro da própria calculadora.
+
+Os orçamentos ficam salvos no navegador de cada aparelho (não vão para servidor).
