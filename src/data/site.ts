@@ -4,13 +4,12 @@
 //  serviços, reels e clientes. Os componentes só leem daqui.
 // =============================================================
 
-// TODO: trocar pelo número real (só dígitos, com 55 + DDD)
-export const WHATSAPP_NUMBER = '55SEUNUMERO';
+// Só dígitos: 55 (Brasil) + DDD + número
+export const WHATSAPP_NUMBER = '5555999416479';
 export const WHATSAPP_MESSAGE = 'Olá! Vim pelo site da Machado Films e quero solicitar um orçamento.';
 export const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
-// TODO: trocar pelo @ real
-export const INSTAGRAM_URL = 'https://instagram.com/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/machadofilms/';
 
 export const CITY = 'Ijuí e região · RS';
 
@@ -24,8 +23,8 @@ export const BUSINESS = {
   city: 'Ijuí',
   region: 'RS',
   country: 'BR',
-  // Cidades atendidas além de Ijuí (preencha com as reais, ex.: 'Panambi', 'Cruz Alta')
-  areaServed: ['Ijuí'] as string[],
+  // Cidades atendidas
+  areaServed: ['Ijuí', 'Santo Ângelo', 'Catuípe', 'Cruz Alta', 'Santo Augusto', 'Ajuricaba'] as string[],
   founder: 'Yuri Machado',
 };
 export const hasRealWhatsapp = /^55\d{10,11}$/.test(WHATSAPP_NUMBER);
@@ -34,7 +33,7 @@ export const hasRealInstagram = /instagram\.com\/[A-Za-z0-9_.]+/.test(INSTAGRAM_
 export const faq = [
   {
     q: 'A Machado Films atende só em Ijuí?',
-    a: 'A produtora fica em Ijuí, no Rio Grande do Sul, e atende também cidades da região. Fale pelo WhatsApp para confirmar a disponibilidade para a sua cidade e a data do seu projeto.',
+    a: 'A produtora fica em Ijuí, no Rio Grande do Sul, e atende toda a região, como Santo Ângelo, Catuípe, Cruz Alta, Santo Augusto e Ajuricaba. Fale pelo WhatsApp para confirmar a disponibilidade para a sua cidade e a data do seu projeto.',
   },
   {
     q: 'Quanto custa um vídeo institucional?',
