@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Orçamento de vídeo</title>
-<!--APP-HEAD-->
+<meta name="robots" content="noindex, nofollow">
+<script>window.__NOLOCK__=1</script>
 <style>
 /*
 VOICE: ferramenta de trabalho da produtora — direta, limpa, sem enfeite.
@@ -1034,6 +1034,8 @@ $('bloq').addEventListener('click',()=>{try{sessionStorage.removeItem('mf-ok')}c
   cur=r&&typeof r==='object'?Object.assign(blank(),r):blank();
   ['equip','extras','servicos'].forEach(k=>{if(!Array.isArray(cur[k]))cur[k]=[]});
   toForm(cur); render(); drawList();
+  // No site, a senha já é pedida pelo servidor: sem segunda tela de senha.
+  if(window.__NOLOCK__){ unlock(); $('bloq').hidden=true; return; }
   const temSenha=await store.get('senha');
   let ok=false; try{ok=sessionStorage.getItem('mf-ok')==='1'}catch(e){}
   if(!temSenha) lockUI('criar'); else if(ok) unlock(); else lockUI('entrar');
