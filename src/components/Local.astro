@@ -1,0 +1,50 @@
+---
+import { faq, whatsappLink } from '../data/site';
+---
+<section id="ijui" class="sec local">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2 class="h-lg">Produtora de vídeo<br />em Ijuí e região.</h2>
+      <p class="lead">
+        A Machado Films fica em Ijuí, no Noroeste do Rio Grande do Sul. Produzimos vídeos institucionais,
+        aftermovies de eventos e reels para empresas, marcas e criadores da cidade e da região — com roteiro,
+        direção, captação, edição e colorização feitos com olhar de cinema.
+      </p>
+      <a class="btn btn-lime" href={whatsappLink} target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+
+    <div class="faq rv">
+      <h2 class="faq-t">Perguntas frequentes</h2>
+      {faq.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .local { padding: 120px 0 130px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+  .lead { margin: 20px 0 32px; max-width: 520px; }
+  .faq-t { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--dim); }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative;
+    font-size: 18px; font-weight: 600; letter-spacing: -.01em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-size: 24px; font-weight: 300; color: var(--lime); transition: transform .25s;
+  }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details p { margin: 0 0 20px; color: var(--mut); line-height: 1.6; max-width: 620px; }
+  @media (max-width: 860px) {
+    .local { padding: 88px 0 96px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  }
+</style>

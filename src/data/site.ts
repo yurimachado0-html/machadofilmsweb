@@ -14,6 +14,46 @@ export const INSTAGRAM_URL = 'https://instagram.com/';
 
 export const CITY = 'Ijuí e região · RS';
 
+// Dados da empresa para o Google (dados estruturados / perfil local).
+// Mantenha IGUAL ao Google Perfil da Empresa e ao Instagram (nome, cidade, telefone).
+export const BUSINESS = {
+  name: 'Machado Films',
+  legalName: 'Machado Films',
+  description:
+    'Produtora de vídeo em Ijuí, RS. Vídeos institucionais, aftermovies, reels e conteúdo para empresas, marcas e criadores, com roteiro, direção e acabamento cinematográfico.',
+  city: 'Ijuí',
+  region: 'RS',
+  country: 'BR',
+  // Cidades atendidas além de Ijuí (preencha com as reais, ex.: 'Panambi', 'Cruz Alta')
+  areaServed: ['Ijuí'] as string[],
+  founder: 'Yuri Machado',
+};
+export const hasRealWhatsapp = /^55\d{10,11}$/.test(WHATSAPP_NUMBER);
+export const hasRealInstagram = /instagram\.com\/[A-Za-z0-9_.]+/.test(INSTAGRAM_URL);
+
+export const faq = [
+  {
+    q: 'A Machado Films atende só em Ijuí?',
+    a: 'A produtora fica em Ijuí, no Rio Grande do Sul, e atende também cidades da região. Fale pelo WhatsApp para confirmar a disponibilidade para a sua cidade e a data do seu projeto.',
+  },
+  {
+    q: 'Quanto custa um vídeo institucional?',
+    a: 'Cada vídeo é orçado sob medida, conforme o roteiro, os dias de gravação, os equipamentos e o tempo de edição. Conte sua ideia pelo WhatsApp e receba um orçamento detalhado, com tudo o que está incluso.',
+  },
+  {
+    q: 'Vocês fazem reels e conteúdo para Instagram?',
+    a: 'Sim. A Machado Films produz reels e vídeos verticais pensados para o feed, com gancho forte, edição dinâmica e a identidade visual da sua marca.',
+  },
+  {
+    q: 'Vocês filmam eventos?',
+    a: 'Sim. Fazemos a cobertura do seu evento e entregamos um aftermovie com ritmo, trilha e os melhores momentos, além de cortes curtos para as redes sociais.',
+  },
+  {
+    q: 'Como funciona a aprovação do vídeo?',
+    a: 'Depois da gravação, você recebe os cortes para aprovar e pedir ajustes. A versão final só é entregue depois da sua aprovação.',
+  },
+];
+
 // Showreel do topo. Quando tiver o vídeo no Vimeo, cole o ID aqui
 // (ex.: 'https://vimeo.com/123456789' → '123456789').
 export const SHOWREEL_VIMEO_ID = '';

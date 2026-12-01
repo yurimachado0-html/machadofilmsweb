@@ -5,12 +5,30 @@
 
 const REALM = 'Orcamentos Machado Films';
 
-function negar() {
+// Cabeçalhos de segurança da calculadora (ela usa scripts embutidos no próprio HTML).
+const SEGURANCA = {
+  'Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+};
+
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function negar(tentou) {
+  // Atrasa respostas de senha errada para dificultar tentativas em massa.
+  if (tentou) await espera(1500);
   return new Response('Acesso restrito.', {
     status: 401,
     headers: {
       'WWW-Authenticate': `Basic realm="${REALM}", charset="UTF-8"`,
       'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 }
@@ -40,7 +58,7 @@ export async function onRequest({ request, env, next }) {
     try {
       decod = new TextDecoder().decode(Uint8Array.from(atob(valor), (c) => c.charCodeAt(0)));
     } catch {
-      return negar();
+      return negar(true);
     }
     const i = decod.indexOf(':');
     const usuario = decod.slice(0, i);
@@ -50,10 +68,10 @@ export async function onRequest({ request, env, next }) {
     if (iguais(senhaDigitada, senha) || iguais(usuario, senha)) {
       const res = await next();
       const out = new Response(res.body, res);
-      out.headers.set('Cache-Control', 'no-store');
-      out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      for (const [k, v] of Object.entries(SEGURANCA)) out.headers.set(k, v);
       return out;
     }
+    return negar(true);
   }
-  return negar();
+  return negar(false);
 }

@@ -1,0 +1,16 @@
+# Cabeçalhos de segurança (Cloudflare Pages)
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.vimeocdn.com; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# A calculadora tem política própria, definida em functions/orcamento/_middleware.js
+/orcamento/*
+  ! Content-Security-Policy
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

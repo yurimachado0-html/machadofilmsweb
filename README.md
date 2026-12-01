@@ -41,3 +41,12 @@ Ela tem duas camadas de senha:
    primeiro acesso, dentro da própria calculadora.
 
 Os orçamentos ficam salvos no navegador de cada aparelho (não vão para servidor).
+
+## SEO e segurança
+
+- Dados da empresa para o Google: `BUSINESS` em `src/data/site.ts` (mantenha igual ao Google Perfil da Empresa).
+- Perguntas frequentes (aparecem no site e no Google): `faq` em `src/data/site.ts`.
+- `robots.txt` e `sitemap.xml` são gerados em `src/pages/`. Página nova pública → adicione em `sitemap.xml.ts`.
+- Endereço oficial: variável `SITE_URL` (Cloudflare → Settings → Variables). Padrão: machadofilmsweb.pages.dev.
+- Cabeçalhos de segurança: `public/_headers` (site) e `functions/orcamento/_middleware.js` (calculadora).
+- Dependabot avisa sobre atualizações de segurança das bibliotecas.

@@ -2,16 +2,69 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
+import { BUSINESS, INSTAGRAM_URL, WHATSAPP_NUMBER, hasRealInstagram, hasRealWhatsapp, faq } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 const {
-  title = 'Machado Films — Produtora audiovisual em Ijuí, RS',
-  description = 'Vídeos com olhar de cinema para empresas, marcas e criadores de Ijuí e região: institucionais, aftermovies e reels. Roteiro, direção e acabamento.',
+  title = 'Produtora de Vídeo em Ijuí, RS | Machado Films',
+  description = 'Produtora de vídeo em Ijuí (RS): vídeos institucionais, aftermovies de eventos e reels para empresas, marcas e criadores. Roteiro, direção e acabamento com olhar de cinema. Peça seu orçamento.',
+  noindex = false,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og.jpg', site).href;
+const logo = new URL('/logo-branca.png', site).href;
+const home = new URL('/', site).href;
+
+// Dados estruturados (schema.org) — ajudam o Google a entender que é uma empresa local de Ijuí.
+const sameAs = hasRealInstagram ? [INSTAGRAM_URL] : [];
+const business: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': home + '#empresa',
+  name: BUSINESS.name,
+  description: BUSINESS.description,
+  url: home,
+  logo,
+  image: ogImage,
+  founder: { '@type': 'Person', name: BUSINESS.founder },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: BUSINESS.city,
+    addressRegion: BUSINESS.region,
+    addressCountry: BUSINESS.country,
+  },
+  areaServed: BUSINESS.areaServed.map((c) => ({ '@type': 'City', name: c })),
+  knowsAbout: ['Produção de vídeo', 'Vídeo institucional', 'Aftermovie', 'Reels', 'Filmagem de eventos', 'Edição de vídeo', 'Colorização'],
+  makesOffer: ['Vídeo institucional', 'Aftermovie de eventos', 'Reels e conteúdo para redes sociais'].map((n) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: n, areaServed: BUSINESS.city },
+  })),
+};
+if (sameAs.length) business.sameAs = sameAs;
+if (hasRealWhatsapp) business.telephone = '+' + WHATSAPP_NUMBER;
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': home + '#site',
+  name: BUSINESS.name,
+  url: home,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': home + '#empresa' },
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const ld = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -21,37 +74,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#050505" />
+    <meta name="geo.region" content="BR-RS" />
+    <meta name="geo.placename" content="Ijuí" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Machado Films" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Machado Films — produtora de vídeo em Ijuí, RS" />
     <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {isHome && <script type="application/ld+json" set:html={ld(business)} />}
+    {isHome && <script type="application/ld+json" set:html={ld(website)} />}
+    {isHome && <script type="application/ld+json" set:html={ld(faqLd)} />}
   </head>
   <body>
     <slot />
-    <script>
-      // Revela elementos .rv ao entrar na tela (fallback para navegadores
-      // sem animation-timeline). Respeita movimento reduzido.
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const els = document.querySelectorAll<HTMLElement>('.rv');
-      if (reduce || !('IntersectionObserver' in window)) {
-        els.forEach((el) => el.classList.add('in'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
-        );
-        els.forEach((el) => io.observe(el));
-      }
-    </script>
+    <script src="../scripts/reveal.ts"></script>
   </body>
 </html>
