@@ -1,7 +1,7 @@
 // Protege /orcamento com senha (Cloudflare Pages Functions).
 // A senha NÃO fica no código: configure a variável ORCAMENTO_SENHA em
 // Cloudflare → Workers & Pages → machadofilmsweb → Settings → Variables and Secrets.
-// No navegador, o usuário pode ser qualquer nome; só a senha é conferida.
+// No navegador, basta digitar a senha em um dos dois campos (usuário ou senha).
 
 const REALM = 'Orcamentos Machado Films';
 
@@ -42,8 +42,12 @@ export async function onRequest({ request, env, next }) {
     } catch {
       return negar();
     }
-    const senhaDigitada = decod.slice(decod.indexOf(':') + 1);
-    if (iguais(senhaDigitada, senha)) {
+    const i = decod.indexOf(':');
+    const usuario = decod.slice(0, i);
+    const senhaDigitada = decod.slice(i + 1);
+    // Aceita a senha em qualquer um dos dois campos da janelinha do navegador
+    // (no iPhone/iPad é comum digitar a senha no campo de usuário).
+    if (iguais(senhaDigitada, senha) || iguais(usuario, senha)) {
       const res = await next();
       const out = new Response(res.body, res);
       out.headers.set('Cache-Control', 'no-store');
