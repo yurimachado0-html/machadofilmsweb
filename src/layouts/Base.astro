@@ -33,6 +33,7 @@ const business: Record<string, unknown> = {
   logo,
   image: ogImage,
   founder: { '@type': 'Person', name: BUSINESS.founder },
+  taxID: BUSINESS.cnpj,
   address: {
     '@type': 'PostalAddress',
     addressLocality: BUSINESS.city,

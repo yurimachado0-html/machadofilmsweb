@@ -1,5 +1,5 @@
 ---
-import { INSTAGRAM_URL, CITY } from '../data/site';
+import { INSTAGRAM_URL, CITY, BUSINESS } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="sec">
@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
     <div class="meta">
       <span>{CITY}</span>
       <a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram</a>
+      <span>CNPJ {BUSINESS.cnpj}</span>
       <span>© {year} Machado Films</span>
     </div>
   </div>

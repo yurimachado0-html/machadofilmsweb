@@ -26,6 +26,7 @@ export const BUSINESS = {
   // Cidades atendidas
   areaServed: ['Ijuí', 'Santo Ângelo', 'Catuípe', 'Cruz Alta', 'Santo Augusto', 'Ajuricaba'] as string[],
   founder: 'Yuri Machado',
+  cnpj: '67.146.337/0001-82',
 };
 export const hasRealWhatsapp = /^55\d{10,11}$/.test(WHATSAPP_NUMBER);
 export const hasRealInstagram = /instagram\.com\/[A-Za-z0-9_.]+/.test(INSTAGRAM_URL);
