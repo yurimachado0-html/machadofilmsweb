@@ -8,8 +8,11 @@
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.vimeocdn.com; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
-# A calculadora tem política própria, definida em functions/orcamento/_middleware.js
+# Os apps internos têm política própria, definida em lib/auth.js
 /orcamento/*
+  ! Content-Security-Policy
+
+/app/*
   ! Content-Security-Policy
 
 /_astro/*

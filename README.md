@@ -50,3 +50,12 @@ Os orçamentos ficam salvos no navegador de cada aparelho (não vão para servid
 - Endereço oficial: variável `SITE_URL` (Cloudflare → Settings → Variables). Padrão: machadofilmsweb.pages.dev.
 - Cabeçalhos de segurança: `public/_headers` (site) e `functions/orcamento/_middleware.js` (calculadora).
 - Dependabot avisa sobre atualizações de segurança das bibliotecas.
+
+## Área interna (/app)
+
+- `/app/` — hub dos apps internos (fonte: `apps/hub.html` no ambiente do Claude, publicado em `public/app/index.html`).
+- `/app/checklist/` — checklist de material para eventos (ida e volta, modelos de kit).
+- `/orcamento/` — calculadora de orçamentos.
+- A senha (variável `ORCAMENTO_SENHA`) protege `/app` e `/orcamento` — ver `lib/auth.js`.
+- Sincronização entre aparelhos: KV do Cloudflare ligado ao projeto com o nome `ORC_KV`
+  (Settings → Bindings → KV namespace). APIs: `/orcamento/api/orcamentos` e `/app/api/<checklists|kits>`.
