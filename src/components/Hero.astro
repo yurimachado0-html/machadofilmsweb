@@ -33,16 +33,16 @@ const reelSrc = SHOWREEL_VIMEO_ID
     <div class="editor">
       <div class="bar">
         <span></span><span></span><span></span>
-        <em class="mono">showreel_machadofilms_2026.mov</em>
+        <em class="mono">{reelSrc ? 'showreel_machadofilms_2026.mov' : 'escritorio_machadofilms.exe'}</em>
       </div>
 
-      <div class="viewer">
+      <div class={reelSrc ? 'viewer' : 'viewer has-office'}>
         {reelSrc ? (
           <iframe src={reelSrc} title="Showreel Machado Films" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe>
         ) : (
-          <div class="empty">
-            <div class="ring"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#ededed"/></svg></div>
-            <span>Seu showreel entra aqui</span>
+          <div class="office">
+            <canvas id="office" width="320" height="176" aria-label="Escritório da Machado Films em pixel art: agentes trabalhando em roteiro, captação, edição e reels" role="img"></canvas>
+            <div id="bubbles" aria-hidden="true"></div>
           </div>
         )}
         <div class="hud tl mono"><span class="recdot"></span>REC</div>
@@ -77,6 +77,8 @@ const reelSrc = SHOWREEL_VIMEO_ID
     }, 1000 / 24);
   }
 </script>
+
+<script src="../scripts/office.js"></script>
 
 <style>
   .hero {
@@ -131,6 +133,18 @@ const reelSrc = SHOWREEL_VIMEO_ID
   .bar em { margin-left: 12px; font-style: normal; font-size: 12px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .viewer { position: relative; aspect-ratio: 16 / 8; background: radial-gradient(120% 90% at 30% 20%, #1d2612 0%, #0d0f0a 45%, #050505 100%); }
+  .has-office { aspect-ratio: 320 / 176 !important; background: #0b0c0e; }
+  .has-office .tr { display: none; }
+  .has-office .hud { text-shadow: 0 1px 0 #000, 0 0 6px #000; }
+  .office { position: absolute; inset: 0; }
+  .office canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .office :global(.bub) { position: absolute; transform: translate(-50%, -100%); background: #fff; color: #0a0b0a; font-weight: 700; font-size: 12px; line-height: 1.25; padding: 6px 9px; border-radius: 8px; white-space: nowrap; pointer-events: none; box-shadow: 0 0 0 2px #0a0b0a; opacity: 0; transition: opacity .2s; }
+  .office :global(.bub::after) { content: ""; position: absolute; left: var(--ax, 50%); bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
+  .office :global(.bub.show) { opacity: 1; }
+  .office :global(.bub small) { display: block; font-weight: 500; color: #5f6368; font-size: 10.5px; }
+  .office :global(.bub.tag) { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: rgba(10,11,10,.82); color: #A2CA44; box-shadow: 0 0 0 1px rgba(162,202,68,.5); }
+  .office :global(.bub.tag::after) { border-width: 4px; bottom: -4px; border-top-color: rgba(10,11,10,.82); }
+  @media (max-width: 600px) { .office :global(.bub.tag) { font-size: 7.5px; padding: 1px 4px; } .office :global(.bub) { font-size: 10.5px; padding: 4px 7px; } .office :global(.bub small) { display: none; } }
   .viewer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #6f6f6f; font-size: 14px; }
   .ring { width: 76px; height: 76px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); display: flex; align-items: center; justify-content: center; }
